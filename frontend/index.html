@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenPro Landscaping — Submit a Job</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar">
+  <a class="navbar-brand" href="#">
+    <div class="navbar-logo">🌿</div>
+    <span class="navbar-name">GreenPro Landscaping</span>
+  </a>
+  <div class="navbar-links">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+    <a href="#submit-form" class="btn-nav">Submit a Job →</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Show Us Your Yard.<br/><span>We'll Handle the Rest.</span></h1>
+    <p>Upload a photo of your landscaping project and we'll get back to you with a quote — no phone calls needed. Just snap, submit, and relax.</p>
+  </div>
+</section>
+
+<!-- ── Form Section ── -->
+<section id="submit-form" style="background: var(--bg);">
+  <div class="form-section">
+
+    <!-- Left: Form -->
+    <div>
+      <div class="form-section-title">Request a Job</div>
+      <p class="form-section-sub">Fill out the form below — takes less than 2 minutes.</p>
+
+      <div id="success-banner" class="success-banner">
+        ✅ Your job request was submitted! Our AI is analyzing your photo now. Steve will follow up shortly.
+      </div>
+
+      <form class="card form-card" id="job-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customer_name">Full Name</label>
+            <input id="customer_name" name="customer_name" type="text" placeholder="e.g. Maria Garcia" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="yourname@email.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service_type">Type of Service</label>
+            <select id="service_type" name="service_type" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>Lawn Mowing</option>
+              <option>Tree Trimming</option>
+              <option>Garden Design</option>
+              <option>Debris Cleanup</option>
+              <option>Edging</option>
+              <option>Irrigation</option>
+              <option>Mulching</option>
+              <option>General Maintenance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="property_size">Property Size</label>
+            <select id="property_size" name="property_size" required>
+              <option value="" disabled selected>Select size…</option>
+              <option>Small (under 500 sqft)</option>
+              <option>Medium (500–1000 sqft)</option>
+              <option>Large (1000–2500 sqft)</option>
+              <option>Extra Large (2500+ sqft)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Describe what you need done <span style="color:var(--gray500);font-weight:400">(optional but helpful)</span></label>
+          <textarea id="description" name="description" placeholder="e.g. Backyard is overgrown, needs a full mow and edging along the fence line…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+          Submit My Job Request →
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Upload + AI info -->
+    <div class="upload-sidebar">
+      <div class="card upload-card">
+        <h3>📷 Upload a Photo</h3>
+        <p>The clearer the photo, the faster our AI can categorize and prioritize your job.</p>
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="photo-input" name="photo" accept="image/*" />
+          <div class="drop-zone-icon">📷</div>
+          <p>Drop your photo here or <strong>click to browse</strong></p>
+          <span>JPG, PNG, HEIC · max 10MB</span>
+          <img class="drop-zone-preview" id="photo-preview" alt="Preview" />
+        </div>
+      </div>
+
+      <div class="ai-info-card">
+        <h3>✨ What Happens After You Submit?</h3>
+        <p>Our AI instantly reads your photo and form details to organize the job for Steve:</p>
+        <ul class="ai-steps">
+          <li><span class="step-num">1</span> Identifies the job type automatically</li>
+          <li><span class="step-num">2</span> Estimates the size and complexity</li>
+          <li><span class="step-num">3</span> Flags urgency and equipment needed</li>
+          <li><span class="step-num">4</span> Adds it to the crew dashboard — organized</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Loading Overlay ── -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">Submitting your job…</div>
+  <div class="loading-sub">Our AI is analyzing your photo 🤖</div>
+</div>
+
+<script src="js/submit.js"></script>
+</body>
+</html>

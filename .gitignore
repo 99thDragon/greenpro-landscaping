@@ -1,0 +1,20 @@
+# Dependencies
+backend/node_modules/
+
+# Environment variables (contains API key — never commit this)
+backend/.env
+
+# Uploaded job photos (runtime data)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Database (runtime data)
+backend/db/jobs.json
+
+# Test images (too large, not part of the app)
+test-images/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenPro — Steve's Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">🌿</div>
+      <div class="logo-text">
+        <strong>GreenPro</strong>
+        <span>Landscaping</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-filter="all">📋 &nbsp;Dashboard</a>
+      <a class="nav-item" data-filter="New">📬 &nbsp;New Jobs</a>
+      <a class="nav-item" data-filter="In Progress">🔄 &nbsp;In Progress</a>
+      <a class="nav-item" data-filter="Completed">✅ &nbsp;Completed</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="owner-label">Logged in as</div>
+      <div class="owner-name">Steve (Owner)</div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="dashboard-main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">Job Dashboard</h1>
+        <p id="page-subtitle">Loading jobs…</p>
+      </div>
+      <div class="topbar-right">
+        <a href="/index.html" class="btn btn-outline btn-sm">+ Submit Test Job</a>
+        <div class="avatar">S</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="card stat-card">
+        <div class="stat-bar" style="background:var(--primary)"></div>
+        <div>
+          <div class="stat-val" id="stat-total">—</div>
+          <div class="stat-label">Total Jobs</div>
+          <div class="stat-sub">All time</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-bar" style="background:var(--orange)"></div>
+        <div>
+          <div class="stat-val" id="stat-new">—</div>
+          <div class="stat-label">New Jobs</div>
+          <div class="stat-sub">Awaiting review</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-bar" style="background:var(--blue)"></div>
+        <div>
+          <div class="stat-val" id="stat-progress">—</div>
+          <div class="stat-label">In Progress</div>
+          <div class="stat-sub">Active crews</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-bar" style="background:var(--light)"></div>
+        <div>
+          <div class="stat-val" id="stat-done">—</div>
+          <div class="stat-label">Completed</div>
+          <div class="stat-sub">This month</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row" id="type-filters">
+      <button class="filter-btn active" data-type="all">All Jobs</button>
+      <button class="filter-btn" data-type="Lawn Mowing">Lawn Mowing</button>
+      <button class="filter-btn" data-type="Tree Trimming">Tree Trimming</button>
+      <button class="filter-btn" data-type="Garden Design">Garden Design</button>
+      <button class="filter-btn" data-type="Debris Cleanup">Debris Cleanup</button>
+      <button class="filter-btn" data-type="Edging">Edging</button>
+      <button class="filter-btn" data-type="Mulching">Mulching</button>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="jobs-grid" id="jobs-grid">
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="icon">🌿</div>
+        <p>Loading jobs…</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Job Detail Modal ── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Job Details</h2>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
