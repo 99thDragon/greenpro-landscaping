@@ -3,19 +3,30 @@ const express = require("express");
 const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 const { insertJob, getJobs, getJob, updateStatus, getStats } = require("./db");
 const { analyzeJob } = require("./ai");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Vercel has a read-only filesystem — uploads go to /tmp
+const UPLOAD_DIR = process.env.VERCEL
+  ? "/tmp/greenpro-uploads"
+  : path.join(__dirname, "uploads");
+
+// Ensure upload directory exists (important on Vercel /tmp)
+if (!fs.existsSync(UPLOAD_DIR)) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+}
+
 app.use(cors());
 app.use(express.json());
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(UPLOAD_DIR));
 app.use(express.static(path.join(__dirname, "../frontend")));
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, path.join(__dirname, "uploads")),
+  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
   filename: (req, file, cb) => {
     const unique = Date.now() + "-" + Math.round(Math.random() * 1e6);
     cb(null, unique + path.extname(file.originalname));
@@ -82,8 +93,13 @@ app.patch("/api/jobs/:id/status", (req, res) => {
 // ── Stats ─────────────────────────────────────────────────────
 app.get("/api/stats", (req, res) => res.json(getStats()));
 
-app.listen(PORT, () => {
-  console.log(`\n🌿 GreenPro server running at http://localhost:${PORT}`);
-  console.log(`   Customer page:   http://localhost:${PORT}/index.html`);
-  console.log(`   Admin dashboard: http://localhost:${PORT}/dashboard.html\n`);
-});
+// Only start the server locally — Vercel handles this in production
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🌿 GreenPro server running at http://localhost:${PORT}`);
+    console.log(`   Customer page:   http://localhost:${PORT}/index.html`);
+    console.log(`   Admin dashboard: http://localhost:${PORT}/dashboard.html\n`);
+  });
+}
+
+module.exports = app;

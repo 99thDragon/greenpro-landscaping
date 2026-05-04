@@ -1,7 +1,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const DB_FILE = path.join(__dirname, "db", "jobs.json");
+// Vercel has a read-only filesystem — use /tmp for writable storage
+const DB_FILE = process.env.VERCEL
+  ? "/tmp/greenpro-jobs.json"
+  : path.join(__dirname, "db", "jobs.json");
 
 function read() {
   if (!fs.existsSync(DB_FILE)) return { jobs: [], nextId: 1 };
